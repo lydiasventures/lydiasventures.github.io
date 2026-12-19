@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lydia's Ventures</title>
+<style>
+body{font-family:Arial;text-align:center;background:#111;color:white;padding:15px}
+h1{color:#25D366}
+.product{background:white;color:black;padding:15px;margin:15px auto;max-width:350px;border-radius:15px}
+.product img{width:100%;border-radius:10px}
+.price{color:green;font-size:22px;font-weight:bold}
+a{display:block;background:#25D366;color:white;padding:13px;margin-top:10px;text-decoration:none;border-radius:10px}
+</style>
+</head>
+<body>
+
+<h1>Lydia's Ventures</h1>
+<p>Quality Products | Affordable Prices</p>
+<p>0242685216 | 0539594704</p>
+
+<div id="shop"></div>
+
+<script>
+const products = [
+  ["product1.jpg", "TRAPSTAR Joggers 3 Colours", 750],
+  ["product2.jpg", "Red Air Jordan 1", 1200],
+  ["product3.jpg", "Black Air Jordan 5", 1200],
+  ["product4.jpg", "White Nike Air Force 1 High", 950],
+  ["product5.jpg", "Black TRAPSTAR Joggers", 750],
+  ["product6.jpg", "Black Rick Owens Slides", 650],
+  ["product7.jpg", "Olive Rick Owens Slides", 650],
+  ["product8.jpg", "Brown Rick Owens Slides", 650],
+  ["product9.jpg", "DEPT. Black Shorts", 550],
+  ["product10.jpg", "Black Air Jordan 5 Style 2", 1200],
+  ["product11.jpg", "Red Air Jordan 1 in Box", 1200],
+  ["product12.jpg", "Balenciaga Leopard Fur Slides", 850],
+  ["product13.jpg", "White Nike Air Force 1 Style 2", 950]
+];
+
+document.getElementById("shop").innerHTML = products.map(p => `
+  <div class="product">
+    <img src="${p[0]}">
+    <h2>${p[1]}</h2>
+    <p class="price">GH₵ ${p[2]}</p>
+    <a href="https://wa.me/233242685216?text=Hello Lydia's Ventures, I want ${p[1]} - GH₵${p[2]}">
+      Order on WhatsApp
+    </a>
+  </div>
+`).join("");
+</script>
+
+</body>
+</html>
