@@ -30,8 +30,7 @@ text-decoration:none;border-radius:8px}
 </header>
 <div id="shop"></div>
 <script>
-var products=[
-  const products = [
+var product=[
 {name:"Quality Product 1", price:250, img:"IMG-20261217-WA0079.jpg"},
 {name:"Quality Product 2", price:250, img:"IMG-20261218-WA0013.jpg"},
 {name:"Quality Product 3", price:250, img:"IMG-20261218-WA0037.jpg"},
@@ -50,9 +49,9 @@ var html='';
 for(var i=0;i<products.length;i++){
 var p=products[i];
 html+='<div class="product">';
-html+='<img src="'+p[0]+'">';
-html+='<h3>'+p[1]+'</h3>';
-html+='<p class="price">GH₵ '+p[2]+'</p>';
+html+='<h3>'+p.name+'</h3>';
+html+='<img src="'+p.img+'">';
+html+='<p class="price">GH₵ '+p.price+'</p>';
 html+='<a href="https://wa.me/233242685216?text=Hello I want '+p[1]+' GH₵'+p[2]+'">';
 html+='Order on WhatsApp</a></div>';
 }
