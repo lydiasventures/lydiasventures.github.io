@@ -1,25 +1,16 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lydia's Ventures</title>
 <style>
-body{font-family:Arial;margin:0;background:#f5f5f5}
-header{background:#111;color:#fff;
-text-align:center;padding:25px}
-#shop{display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;padding:12px}
-.product{background:#fff;padding:10px;
-border-radius:10px;text-align:center}
-.product img{width:100%;height:180px;
-object-fit:cover;border-radius:8px}
+body{font-family:Arial;margin:0;background:#f5f5f5;text-align:center}
+header{background:#111;color:#fff;padding:30px 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:#fff;border-radius:10px;padding:10px}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:8px}
 .price{color:green;font-weight:bold}
-a{background:#25D366;color:#fff;
-padding:10px;display:block;
-text-decoration:none;border-radius:8px}
+a.btn{display:block;background:#25D366;color:#fff;padding:10px;border-radius:8px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -28,34 +19,28 @@ text-decoration:none;border-radius:8px}
 <p>Quality Shoes, Clothes & Accessories</p>
 <p>Call/WhatsApp: 024 268 5216</p>
 </header>
-<div id="shop"></div>
+<div class="grid" id="products"></div>
 <script>
-var product=[
-{name:"Quality Product 1", price:250, img:"IMG-20261217-WA0079.jpg"},
-{name:"Quality Product 2", price:250, img:"IMG-20261218-WA0013.jpg"},
-{name:"Quality Product 3", price:250, img:"IMG-20261218-WA0037.jpg"},
-{name:"Quality Product 4", price:250, img:"IMG-20261218-WA0051.jpg"},
-{name:"Quality Product 5", price:250, img:"IMG-20261218-WA0052.jpg"},
-{name:"Quality Product 6", price:250, img:"IMG-20261218-WA0054.jpg"},
-{name:"Quality Product 7", price:250, img:"IMG-20261218-WA0056.jpg"},
-{name:"Quality Product 8", price:250, img:"IMG-20261218-WA0059.jpg"},
-{name:"White Nike Sneakers", price:350, img:"IMG-20261218-WA0060.jpg"},
-{name:"Quality Product 10", price:250, img:"IMG-20261218-WA0073.jpg"},
-{name:"Quality Product 11", price:250, img:"IMG-20261218-WA0079.jpg"},
-{name:"Trapstar Pants", price:250, img:"IMG-20261219-WA0011.jpg"},
-{name:"Quality Product 13", price:250, img:"IMG-20261219-WA0015.jpg"}
+const products=[
+{name:"Quality Product 1",price:250,img:"IMG-20261217-WA0079.jpg"},
+{name:"Quality Product 2",price:250,img:"IMG-20261218-WA0013.jpg"},
+{name:"Quality Product 3",price:250,img:"IMG-20261218-WA0037.jpg"},
+{name:"Quality Product 4",price:250,img:"IMG-20261218-WA0051.jpg"},
+{name:"Quality Product 5",price:250,img:"IMG-20261218-WA0052.jpg"},
+{name:"Quality Product 6",price:250,img:"IMG-20261218-WA0054.jpg"},
+{name:"Quality Product 7",price:250,img:"IMG-20261218-WA0056.jpg"},
+{name:"Quality Product 8",price:250,img:"IMG-20261218-WA0059.jpg"},
+{name:"White Nike Sneakers",price:350,img:"IMG-20261218-WA0060.jpg"},
+{name:"Quality Product 10",price:250,img:"IMG-20261218-WA0073.jpg"},
+{name:"Quality Product 11",price:250,img:"IMG-20261218-WA0079.jpg"},
+{name:"Trapstar Pants",price:250,img:"IMG-20261219-WA0011.jpg"},
+{name:"Quality Product 13",price:250,img:"IMG-20261219-WA0015.jpg"}
 ];
-var html='';
-for(var i=0;i<products.length;i++){
-var p=products[i];
-html+='<div class="product">';
-html+='<h3>'+p.name+'</h3>';
-html+='<img src="'+p.img+'">';
-html+='<p class="price">GH₵ '+p.price+'</p>';
-html+='<a href="https://wa.me/233242685216?text=Hello I want '+p[1]+' GH₵'+p[2]+'">';
-html+='Order on WhatsApp</a></div>';
+let html="";
+for(let p of products){
+html+='<div class="card"><img src="'+p.img+'"><h3>'+p.name+'</h3><p class="price">GH₵ '+p.price+'</p><a class="btn" href="https://wa.me/233242685216?text=I want '+p.name+'">Order on WhatsApp</a></div>';
 }
-document.getElementById('shop').innerHTML=html;
+document.getElementById("products").innerHTML=html;
 </script>
 </body>
 </html>
