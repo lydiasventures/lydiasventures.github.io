@@ -1,46 +1,93 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lydia's Ventures</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lydia's Ventures - Quality Shoes, Clothes & Accessories</title>
 <style>
-body{font-family:Arial;margin:0;background:#f5f5f5;text-align:center}
-header{background:#111;color:#fff;padding:30px 10px}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;margin:0;background:#f5f5f5;padding-bottom:85px}
+header{background:#111;color:#fff;text-align:center;padding:20px 15px}
+header h1{margin:0;font-size:24px}
+#search{width:95%;max-width:500px;padding:13px;border-radius:25px;border:none;font-size:16px;margin-top:10px}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#fff;position:sticky;top:0;z-index:10}
+.categories button{padding:10px 20px;border-radius:25px;border:1px solid #ddd;background:#fff;white-space:nowrap;font-size:15px}
+.categories button.active{background:#000;color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.card{background:#fff;border-radius:10px;padding:10px}
-.card img{width:100%;height:180px;object-fit:cover;border-radius:8px}
-.price{color:green;font-weight:bold}
-a.btn{display:block;background:#25D366;color:#fff;padding:10px;border-radius:8px;text-decoration:none}
+.card{background:#fff;border-radius:15px;padding:10px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:12px;background:#eee}
+.price{font-size:19px;font-weight:bold;color:#0a7a42}
+.btn{display:block;background:#25D366;color:#fff;text-decoration:none;padding:12px;border-radius:10px;font-weight:bold}
+.sizes span{display:inline-block;border:1px solid #ccc;border-radius:6px;padding:3px 7px;margin:2px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #ddd;text-align:center;z-index:99}
+.bottom-nav a{text-decoration:none;color:#000;font-size:13px}
+footer{text-align:center;padding:20px;color:#666}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<header>
-<h1>Lydia's Ventures</h1>
+<header id="home">
+<h1>👟 Lydia's Ventures</h1>
 <p>Quality Shoes, Clothes & Accessories</p>
 <p>Call/WhatsApp: 024 268 5216</p>
+<input id="search" placeholder="🔍 Search product..." onkeyup="showProducts()">
 </header>
-<div class="grid" id="products"></div>
+
+<nav class="categories">
+<button class="active" onclick="setCategory('all',this)">All</button>
+<button onclick="setCategory('shoes',this)">Shoes</button>
+<button onclick="setCategory('slides',this)">Slides</button>
+<button onclick="setCategory('clothes',this)">Clothes</button>
+<button onclick="setCategory('accessories',this)">Accessories</button>
+</nav>
+
+<main class="grid" id="shop"></main>
+
+<footer><b>Lydia's Ventures</b><p>Call/WhatsApp: 024 268 5216</p></footer>
+
+<nav class="bottom-nav">
+<a href="#home">🏠<br>Home</a>
+<a href="#shop">🛍️<br>Shop</a>
+<a href="https://wa.me/233242685216" target="_blank">💬<br>WhatsApp</a>
+<a href="tel:0242685216">📞<br>Contact</a>
+</nav>
+
 <script>
 const products=[
-{name:"Quality Product 1",price:250,img:"IMG-20261217-WA0079.jpg"},
-{name:"Quality Product 2",price:250,img:"IMG-20261218-WA0013.jpg"},
-{name:"Quality Product 3",price:250,img:"IMG-20261218-WA0037.jpg"},
-{name:"Quality Product 4",price:250,img:"IMG-20261218-WA0051.jpg"},
-{name:"Quality Product 5",price:250,img:"IMG-20261218-WA0052.jpg"},
-{name:"Quality Product 6",price:250,img:"IMG-20261218-WA0054.jpg"},
-{name:"Quality Product 7",price:250,img:"IMG-20261218-WA0056.jpg"},
-{name:"Quality Product 8",price:250,img:"IMG-20261218-WA0059.jpg"},
-{name:"White Nike Sneakers",price:350,img:"IMG-20261218-WA0060.jpg"},
-{name:"Quality Product 10",price:250,img:"IMG-20261218-WA0073.jpg"},
-{name:"Quality Product 11",price:250,img:"IMG-20261218-WA0079.jpg"},
-{name:"Trapstar Pants",price:250,img:"IMG-20261219-WA0011.jpg"},
-{name:"Quality Product 13",price:250,img:"IMG-20261219-WA0015.jpg"}
+{name:"Quality Product 1",price:250,category:"shoes",img:"IMG-20261217-WA0079.jpg"},
+{name:"Quality Product 2",price:250,category:"shoes",img:"IMG-20261218-WA0013.jpg"},
+{name:"Quality Product 3",price:250,category:"shoes",img:"IMG-20261218-WA0037.jpg"},
+{name:"Quality Product 4",price:250,category:"shoes",img:"IMG-20261218-WA0051.jpg"},
+{name:"Quality Product 5",price:250,category:"shoes",img:"IMG-20261218-WA0052.jpg"},
+{name:"Quality Product 6",price:250,category:"shoes",img:"IMG-20261218-WA0054.jpg"},
+{name:"Quality Product 7",price:250,category:"shoes",img:"IMG-20261218-WA0056.jpg"},
+{name:"Quality Product 8",price:250,category:"shoes",img:"IMG-20261218-WA0059.jpg"},
+{name:"White Nike Sneakers",price:350,category:"shoes",img:"IMG-20261218-WA0060.jpg"},
+{name:"Quality Product 10",price:250,category:"shoes",img:"IMG-20261218-WA0073.jpg"},
+{name:"Quality Product 11",price:250,category:"shoes",img:"IMG-20261218-WA0079.jpg"},
+{name:"Trapstar Pants",price:350,category:"clothes",img:"IMG-20261219-WA0011.jpg"},
+{name:"Quality Product 13",price:250,category:"shoes",img:"IMG-20261219-WA0015.jpg"}
 ];
-let html="";
-for(let p of products){
-html+='<div class="card"><img src="'+p.img+'"><h3>'+p.name+'</h3><p class="price">GH₵ '+p.price+'</p><a class="btn" href="https://wa.me/233242685216?text=I want '+p.name+'">Order on WhatsApp</a></div>';
+let currentCategory="all";
+function setCategory(cat,btn){
+currentCategory=cat;
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+showProducts();
 }
-document.getElementById("products").innerHTML=html;
+function showProducts(){
+let search=document.getElementById("search").value.toLowerCase();
+let html="";
+products.forEach(p=>{
+if((currentCategory=="all"||p.category==currentCategory)&&p.name.toLowerCase().includes(search)){
+let msg=encodeURIComponent("Hello Lydia's Ventures, I want "+p.name+" GH₵"+p.price+". Size:");
+html+=`<div class="card"><img src="${p.img}"><h3>${p.name}</h3><p class="sizes">Sizes:<br><span>40</span><span>41</span><span>42</span><span>43</span><span>44</span><span>45</span></p><p class="price">GH₵ ${p.price}</p><a class="btn" target="_blank" href="https://wa.me/233242685216?text=${msg}">Order on WhatsApp</a></div>`;
+}
+});
+document.getElementById("shop").innerHTML=html||"<p>No product found</p>";
+}
+showProducts();
 </script>
 </body>
 </html>
